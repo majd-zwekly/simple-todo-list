@@ -18,8 +18,9 @@ import DialogTitle from '@mui/material/DialogTitle';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 
+
 export default function Todo({ todo })
-// props:handle 
+
 {
     const { todocon, settodocon } = useContext(todocontext);
     const [open, setOpen] = useState(false);
@@ -40,16 +41,12 @@ export default function Todo({ todo })
     }
 
 
-    // for modal
 
-    // const [update, setupdate] = useState({ title: "", details: "" })
-    // ✅ الصح: جعل القيم الابتدائية مطابقة لبيانات الـ todo الحالي
+
 
     const handleClickOpen = () => {
         setOpen(true);
-    };
-
-    const handleClose = () => {
+    }; const handleClose = () => {
         setOpen(false);
     };
     const handleCloseupdate = () => {
@@ -66,8 +63,6 @@ export default function Todo({ todo })
         handleClose();
 
     }
-
-
     function handleupdate() {
         const updatemap = todocon.map((e) => {
             if (e.id == todo.id) {
@@ -83,7 +78,14 @@ export default function Todo({ todo })
     }
     return (<>
         {/* modal dialog for update */}
-        <Dialog open={openupdate} >
+        <Dialog open={openupdate} slotProps={{
+            paper: {
+                sx: {
+                    // backgroundColor: "red",
+                    borderRadius: "16px",
+                }
+            }
+        }}>
             <DialogTitle>Update</DialogTitle>
             <DialogContent>
                 <DialogContentText>
@@ -105,7 +107,7 @@ export default function Todo({ todo })
                         }}
                     />
                     <TextField
-                        autoFocus
+
                         required
                         margin="dense"
                         id="name"
@@ -135,9 +137,9 @@ export default function Todo({ todo })
 
         {/* modal dialog for delete */}
         <Dialog
-            maxWidth="sm"       // 💡 تحديد الحجم الأكبر من السمول (Medium)
-            fullWidth={true}
-            style={{ height: "300px", margin: "250px" }}
+            //تحديد الحجم الأكبر من السمول (Medium)
+            fullWidth
+            // style={{ height: "300px", margin: "250px" }}
             open={open}
             aria-labelledby="alert-dialog-title"
             aria-describedby="alert-dialog-description"
