@@ -5,7 +5,11 @@ export default function MouseTracker({ render }) {
     const [history, setHistory] = useState([]);
 
     useEffect(() => {
+        let idleTimer;
+
         const handleMouseMove = (event) => {
+            clearTimeout(idleTimer);
+
             setHistory((prevHistory) => {
                 const newPoint = {
                     x: event.clientX,
@@ -20,10 +24,17 @@ export default function MouseTracker({ render }) {
                 }
                 return updatedHistory;
             });
+
+            idleTimer = setTimeout(() => {
+                setHistory([]);
+            }, 180);
         };
 
         window.addEventListener('mousemove', handleMouseMove);
-        return () => window.removeEventListener('mousemove', handleMouseMove);
+        return () => {
+            clearTimeout(idleTimer);
+            window.removeEventListener('mousemove', handleMouseMove);
+        };
     }, []);
 
     // نمرر المصفوفة الكاملة بدلاً من نقطة واحدة
